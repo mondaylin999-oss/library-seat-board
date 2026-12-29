@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Library Seat Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">CodeOrCope prototype</p>
+        <h1>Library Seat Board</h1>
+        <p class="lede" id="library-meta">Loading the floor plan…</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <section class="toolbar">
+      <label>
+        Floor
+        <select id="floor-filter"></select>
+      </label>
+      <label>
+        Need
+        <select id="amenity-filter">
+          <option value="">Any seat</option>
+          <option value="power">Power outlet</option>
+          <option value="quiet">Quiet zone</option>
+          <option value="window">Window</option>
+          <option value="computer">Computer</option>
+        </select>
+      </label>
+      <label>
+        Show
+        <select id="status-filter">
+          <option value="">All statuses</option>
+          <option value="free">Free only</option>
+          <option value="occupied">Occupied</option>
+        </select>
+      </label>
+      <label>
+        Your name
+        <input id="claim-name" type="text" value="Demo student" maxlength="40" />
+      </label>
+      <button type="button" id="reset-btn" class="ghost">Reset demo data</button>
+    </section>
+
+    <p id="banner" class="banner" hidden></p>
+
+    <main id="board" class="board"></main>
+
+    <aside class="activity">
+      <h2>Recent desk activity</h2>
+      <ol id="activity-list"></ol>
+    </aside>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
