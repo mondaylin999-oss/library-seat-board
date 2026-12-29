@@ -1,0 +1,16 @@
+{
+  "name": "codeorcope-library-seat-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Library Seat Board prototype for CodeOrCope. Runs locally with seeded demo data and no paid API key.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
