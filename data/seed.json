@@ -1,0 +1,72 @@
+{
+  "library": "Central Campus Library",
+  "campus": "North Quad",
+  "hours": "08:00–22:00",
+  "floors": [
+    {
+      "id": "g",
+      "name": "Ground floor",
+      "zones": [
+        {
+          "id": "g-quiet",
+          "name": "Quiet reading",
+          "note": "No group talk. Power at every other desk."
+        },
+        {
+          "id": "g-collab",
+          "name": "Collaboration tables",
+          "note": "Short group work. Keep voices low."
+        }
+      ]
+    },
+    {
+      "id": "u",
+      "name": "Upper floor",
+      "zones": [
+        {
+          "id": "u-window",
+          "name": "Window carrels",
+          "note": "Single seats with daylight."
+        },
+        {
+          "id": "u-lab",
+          "name": "Computer bay",
+          "note": "Library PCs. Seats stay with the machine."
+        }
+      ]
+    }
+  ],
+  "seats": [
+    { "id": "G-Q01", "floorId": "g", "zoneId": "g-quiet", "label": "Q01", "amenities": ["power", "quiet"], "status": "occupied", "occupant": "Meera K.", "claimedAt": "2026-12-29T08:12:00" },
+    { "id": "G-Q02", "floorId": "g", "zoneId": "g-quiet", "label": "Q02", "amenities": ["quiet"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "G-Q03", "floorId": "g", "zoneId": "g-quiet", "label": "Q03", "amenities": ["power", "quiet"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "G-Q04", "floorId": "g", "zoneId": "g-quiet", "label": "Q04", "amenities": ["quiet"], "status": "held", "occupant": "Staff hold", "claimedAt": "2026-12-29T07:40:00" },
+    { "id": "G-Q05", "floorId": "g", "zoneId": "g-quiet", "label": "Q05", "amenities": ["power", "quiet"], "status": "occupied", "occupant": "Arjun P.", "claimedAt": "2026-12-29T09:05:00" },
+    { "id": "G-Q06", "floorId": "g", "zoneId": "g-quiet", "label": "Q06", "amenities": ["quiet"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "G-Q07", "floorId": "g", "zoneId": "g-quiet", "label": "Q07", "amenities": ["power", "quiet"], "status": "offline", "occupant": null, "claimedAt": null },
+    { "id": "G-Q08", "floorId": "g", "zoneId": "g-quiet", "label": "Q08", "amenities": ["quiet"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "G-C01", "floorId": "g", "zoneId": "g-collab", "label": "C01", "amenities": ["power"], "status": "occupied", "occupant": "Study group B", "claimedAt": "2026-12-29T10:00:00" },
+    { "id": "G-C02", "floorId": "g", "zoneId": "g-collab", "label": "C02", "amenities": ["power"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "G-C03", "floorId": "g", "zoneId": "g-collab", "label": "C03", "amenities": [], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "G-C04", "floorId": "g", "zoneId": "g-collab", "label": "C04", "amenities": ["power"], "status": "occupied", "occupant": "Nisha R.", "claimedAt": "2026-12-29T09:48:00" },
+    { "id": "U-W01", "floorId": "u", "zoneId": "u-window", "label": "W01", "amenities": ["window", "power", "quiet"], "status": "occupied", "occupant": "Dev S.", "claimedAt": "2026-12-29T08:30:00" },
+    { "id": "U-W02", "floorId": "u", "zoneId": "u-window", "label": "W02", "amenities": ["window", "quiet"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "U-W03", "floorId": "u", "zoneId": "u-window", "label": "W03", "amenities": ["window", "power", "quiet"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "U-W04", "floorId": "u", "zoneId": "u-window", "label": "W04", "amenities": ["window", "quiet"], "status": "held", "occupant": "Reserved for exam week", "claimedAt": "2026-12-29T08:00:00" },
+    { "id": "U-W05", "floorId": "u", "zoneId": "u-window", "label": "W05", "amenities": ["window", "power"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "U-W06", "floorId": "u", "zoneId": "u-window", "label": "W06", "amenities": ["window"], "status": "occupied", "occupant": "Lina T.", "claimedAt": "2026-12-29T11:10:00" },
+    { "id": "U-P01", "floorId": "u", "zoneId": "u-lab", "label": "P01", "amenities": ["power", "computer"], "status": "occupied", "occupant": "Kabir M.", "claimedAt": "2026-12-29T09:20:00" },
+    { "id": "U-P02", "floorId": "u", "zoneId": "u-lab", "label": "P02", "amenities": ["power", "computer"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "U-P03", "floorId": "u", "zoneId": "u-lab", "label": "P03", "amenities": ["power", "computer"], "status": "free", "occupant": null, "claimedAt": null },
+    { "id": "U-P04", "floorId": "u", "zoneId": "u-lab", "label": "P04", "amenities": ["power", "computer"], "status": "offline", "occupant": null, "claimedAt": null },
+    { "id": "U-P05", "floorId": "u", "zoneId": "u-lab", "label": "P05", "amenities": ["power", "computer"], "status": "occupied", "occupant": "Sana V.", "claimedAt": "2026-12-29T10:42:00" },
+    { "id": "U-P06", "floorId": "u", "zoneId": "u-lab", "label": "P06", "amenities": ["power", "computer"], "status": "free", "occupant": null, "claimedAt": null }
+  ],
+  "activity": [
+    { "at": "2026-12-29T11:10:00", "text": "Lina T. claimed window seat W06." },
+    { "at": "2026-12-29T10:42:00", "text": "Sana V. claimed computer seat P05." },
+    { "at": "2026-12-29T10:00:00", "text": "Study group B claimed collaboration table C01." },
+    { "at": "2026-12-29T09:48:00", "text": "Nisha R. claimed collaboration table C04." },
+    { "at": "2026-12-29T08:12:00", "text": "Meera K. claimed quiet seat Q01." }
+  ]
+}
