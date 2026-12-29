@@ -12,16 +12,21 @@ function showBanner(message) {
   banner.textContent = message || "";
 }
 
-function amenityText(list) {
-  return list.length ? list.join(" · ") : "standard desk";
+function amenityChips(list) {
+  if (!list.length) {
+    return `<div class="amenity-row"><span class="amenity-chip">standard desk</span></div>`;
+  }
+  return `<div class="amenity-row">${list
+    .map((item) => `<span class="amenity-chip">${item}</span>`)
+    .join("")}</div>`;
 }
 
 function renderStats(stats) {
   document.getElementById("stats").innerHTML = `
-    <div class="stat"><strong>${stats.free}</strong><span>Free seats</span></div>
-    <div class="stat"><strong>${stats.occupied}</strong><span>Occupied</span></div>
-    <div class="stat"><strong>${stats.occupancyPct}%</strong><span>In use</span></div>
-    <div class="stat"><strong>${stats.offline}</strong><span>Offline desks</span></div>
+    <div class="stat free"><strong>${stats.free}</strong><span>Free seats</span></div>
+    <div class="stat occupied"><strong>${stats.occupied}</strong><span>Occupied</span></div>
+    <div class="stat busy"><strong>${stats.occupancyPct}%</strong><span>In use</span></div>
+    <div class="stat offline"><strong>${stats.offline}</strong><span>Offline desks</span></div>
   `;
 }
 
@@ -56,7 +61,7 @@ function renderBoard() {
                   ? `<button type="button" data-claim="${seat.id}">Claim seat</button>`
                   : seat.status === "occupied" || seat.status === "held"
                     ? `<button type="button" class="ghost" data-release="${seat.id}">Release</button>`
-                    : `<span class="amenities">Desk unavailable</span>`;
+                    : `<span class="unavailable">Desk unavailable</span>`;
               const occupantText =
                 seat.status === "offline"
                   ? "Out of service"
@@ -67,8 +72,8 @@ function renderBoard() {
                 <article class="seat ${seat.status}" data-seat="${seat.id}">
                   <span class="pill ${seat.status}">${seat.status}</span>
                   <div class="label">${seat.label}</div>
-                  <div class="amenities">${amenityText(seat.amenities)}</div>
-                  <div class="amenities">${occupantText}</div>
+                  ${amenityChips(seat.amenities)}
+                  <div class="occupant">${occupantText}</div>
                   ${action}
                 </article>
               `;
@@ -76,8 +81,13 @@ function renderBoard() {
             .join("");
           return `
             <section class="zone">
-              <h2>${floor.name} · ${zone.name}</h2>
-              <p>${zone.note}</p>
+              <div class="zone-head">
+                <div>
+                  <h2>${floor.name} · ${zone.name}</h2>
+                  <p>${zone.note}</p>
+                </div>
+                <span class="zone-count">${seats.length} shown</span>
+              </div>
               <div class="seats">${cards}</div>
             </section>
           `;
@@ -88,7 +98,7 @@ function renderBoard() {
     .join("");
 
   document.getElementById("board").innerHTML =
-    html.trim() || `<section class="zone"><p>No seats match these filters.</p></section>`;
+    html.trim() || `<section class="zone"><p class="empty-state">No seats match these filters.</p></section>`;
   document.getElementById("activity-list").innerHTML = board.activity
     .map((item) => `<li>${item.text}</li>`)
     .join("");
@@ -128,8 +138,10 @@ document.getElementById("status-filter").addEventListener("change", (event) => {
 });
 
 document.getElementById("board").addEventListener("click", async (event) => {
-  const claimId = event.target.getAttribute("data-claim");
-  const releaseId = event.target.getAttribute("data-release");
+  const claimButton = event.target.closest("[data-claim]");
+  const releaseButton = event.target.closest("[data-release]");
+  const claimId = claimButton ? claimButton.getAttribute("data-claim") : null;
+  const releaseId = releaseButton ? releaseButton.getAttribute("data-release") : null;
   try {
     if (claimId) {
       const name = document.getElementById("claim-name").value.trim();
