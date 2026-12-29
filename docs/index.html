@@ -5,56 +5,82 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Library Seat Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="top">
-      <div>
-        <p class="eyebrow">CodeOrCope prototype</p>
-        <h1>Library Seat Board</h1>
-        <p class="lede" id="library-meta">Loading the floor plan…</p>
+    <div class="page">
+      <header class="masthead">
+        <div class="masthead-inner">
+          <div class="brand">
+            <p class="eyebrow">CodeOrCope prototype</p>
+            <h1>Library Seat Board</h1>
+            <p class="lede" id="library-meta">Loading the floor plan…</p>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Seat filters">
+        <div class="toolbar-head">
+          <div>
+            <p class="toolbar-kicker">Find a desk</p>
+            <h2>Filter the floor plan</h2>
+          </div>
+          <ul class="legend" aria-label="Seat status legend">
+            <li><span class="swatch free"></span>Free</li>
+            <li><span class="swatch occupied"></span>Occupied</li>
+            <li><span class="swatch held"></span>Held</li>
+            <li><span class="swatch offline"></span>Offline</li>
+          </ul>
+        </div>
+        <div class="toolbar-fields">
+          <label>
+            Floor
+            <select id="floor-filter"></select>
+          </label>
+          <label>
+            Need
+            <select id="amenity-filter">
+              <option value="">Any seat</option>
+              <option value="power">Power outlet</option>
+              <option value="quiet">Quiet zone</option>
+              <option value="window">Window</option>
+              <option value="computer">Computer</option>
+            </select>
+          </label>
+          <label>
+            Show
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="free">Free only</option>
+              <option value="occupied">Occupied</option>
+            </select>
+          </label>
+          <label>
+            Your name
+            <input id="claim-name" type="text" value="Demo student" maxlength="40" />
+          </label>
+          <button type="button" id="reset-btn" class="ghost">Reset demo data</button>
+        </div>
+      </section>
+
+      <p id="banner" class="banner" hidden></p>
+
+      <div class="layout">
+        <main id="board" class="board"></main>
+
+        <aside class="activity">
+          <h2>Recent desk activity</h2>
+          <ol id="activity-list"></ol>
+        </aside>
       </div>
-      <div class="stats" id="stats"></div>
-    </header>
-
-    <section class="toolbar">
-      <label>
-        Floor
-        <select id="floor-filter"></select>
-      </label>
-      <label>
-        Need
-        <select id="amenity-filter">
-          <option value="">Any seat</option>
-          <option value="power">Power outlet</option>
-          <option value="quiet">Quiet zone</option>
-          <option value="window">Window</option>
-          <option value="computer">Computer</option>
-        </select>
-      </label>
-      <label>
-        Show
-        <select id="status-filter">
-          <option value="">All statuses</option>
-          <option value="free">Free only</option>
-          <option value="occupied">Occupied</option>
-        </select>
-      </label>
-      <label>
-        Your name
-        <input id="claim-name" type="text" value="Demo student" maxlength="40" />
-      </label>
-      <button type="button" id="reset-btn" class="ghost">Reset demo data</button>
-    </section>
-
-    <p id="banner" class="banner" hidden></p>
-
-    <main id="board" class="board"></main>
-
-    <aside class="activity">
-      <h2>Recent desk activity</h2>
-      <ol id="activity-list"></ol>
-    </aside>
+    </div>
 
     <script src="./static-api.js"></script>
     <script src="./app.js"></script>
